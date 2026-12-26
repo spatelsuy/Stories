@@ -1,0 +1,95 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Stories and essays about people, life and why we do what we do.">
+<title>Stories | spbasic.com</title>
+<style>
+:root{--ink:#17222d;--muted:#65717c;--paper:#f5f3ee;--card:#fffdfa;--line:#e6e0d7;--accent:#b36b45;--accent2:#294f58;--serif:Georgia,'Times New Roman',serif;--sans:Arial,Helvetica,sans-serif}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--paper);color:var(--ink);font-family:var(--sans);line-height:1.68}
+a{color:inherit}.wrap{max-width:1120px;margin:auto;padding:0 26px}
+header{padding:22px 0;border-bottom:1px solid var(--line);background:rgba(255,253,250,.88)}
+.nav{display:flex;align-items:center;justify-content:space-between;gap:18px}.brand{font-family:var(--serif);font-size:18px;font-weight:bold;text-decoration:none;letter-spacing:.02em}.nav a.back{font-size:13px;color:var(--muted);text-decoration:none}
+.hero{padding:76px 0 58px;position:relative;overflow:hidden}.eyebrow{text-transform:uppercase;letter-spacing:.16em;font-size:11px;font-weight:bold;color:var(--accent);margin:0 0 15px}
+h1,h2,h3{font-family:var(--serif);font-weight:500;line-height:1.16}h1{font-size:clamp(38px,6vw,68px);max-width:850px;margin:0 0 18px;letter-spacing:-.035em}h2{font-size:32px;margin:0 0 12px}h3{font-size:24px;margin:0 0 12px}
+.lede{font-family:var(--serif);font-size:clamp(19px,2.4vw,25px);color:#53616b;max-width:720px;margin:0}
+.hero-note{margin-top:26px;color:var(--muted);font-size:13px}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:22px;padding:8px 0 76px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:16px;overflow:hidden;display:flex;flex-direction:column;min-height:100%;text-decoration:none;transition:transform .18s ease,box-shadow .18s ease}
+.card:hover{transform:translateY(-4px);box-shadow:0 16px 36px rgba(34,40,45,.09)}
+.cover{height:185px;position:relative;overflow:hidden;background:#d7d0c4}
+.cover:before,.cover:after{content:"";position:absolute;border-radius:50%;filter:blur(.2px)}
+.cover:before{width:230px;height:230px;right:-30px;top:-70px;background:rgba(255,255,255,.28)}
+.cover:after{width:145px;height:145px;left:16%;bottom:-76px;background:rgba(15,34,43,.2)}
+.cover .orb{position:absolute;width:88px;height:88px;border:1px solid rgba(255,255,255,.65);border-radius:50%;left:42%;top:38px}
+.cover .orb:after{content:"";position:absolute;width:34px;height:34px;border-radius:50%;background:rgba(255,255,255,.55);left:26px;top:26px}
+.art-paradox{background:linear-gradient(125deg,#263c45,#b87950 60%,#e5c9a4)}
+.art-psychology{background:linear-gradient(130deg,#314a55,#78928b 58%,#d8c6a5)}
+.art-business{background:linear-gradient(130deg,#493b35,#b37b55 55%,#e3c9a5)}
+.art-innovation{background:linear-gradient(130deg,#263c55,#557f87 55%,#c6d1bf)}
+.art-work{background:linear-gradient(130deg,#3b4447,#8a8272 55%,#d7c9b3)}
+.art-ai{background:linear-gradient(130deg,#222e42,#5c6383 55%,#c2a7a0)}
+.art-truth{background:linear-gradient(130deg,#303d49,#6d8a88 55%,#d9d0b9)}
+.art-growth{background:linear-gradient(130deg,#344c43,#8d9b75 55%,#e0c49c)}
+.cover-label{position:absolute;left:22px;bottom:15px;color:#fff;font-family:var(--serif);font-size:27px;opacity:.95}
+.card-body{padding:22px 23px 24px;display:flex;flex-direction:column;flex:1}
+.number{font-size:11px;text-transform:uppercase;letter-spacing:.15em;color:var(--accent);font-weight:bold;margin-bottom:9px}
+.card h2{font-size:25px;margin:0 0 10px}.card p{color:var(--muted);font-size:14px;line-height:1.6;margin:0 0 17px}
+.read{margin-top:auto;font-size:13px;font-weight:bold;color:var(--accent2)}
+footer{border-top:1px solid var(--line);padding:28px 0 42px;color:var(--muted);font-size:12px}
+.article-hero{padding:64px 0 40px}.article-hero h1{font-size:clamp(36px,5vw,58px);max-width:900px}
+.article-meta{display:flex;gap:12px;align-items:center;color:var(--muted);font-size:12px;margin-top:22px}
+.article-cover{height:230px;border-radius:18px;margin:10px 0 44px;position:relative;overflow:hidden}
+.article-cover:before{content:"";position:absolute;width:330px;height:330px;border:1px solid rgba(255,255,255,.5);border-radius:50%;right:8%;top:-95px}
+.article-cover:after{content:"";position:absolute;width:150px;height:150px;background:rgba(255,255,255,.18);border-radius:50%;right:20%;top:38px}
+.article-layout{display:grid;grid-template-columns:220px minmax(0,720px);gap:56px;align-items:start;padding-bottom:70px}
+.toc{position:sticky;top:22px;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:18px}
+.toc strong{display:block;font-family:var(--serif);font-size:18px;margin-bottom:9px}.toc a{display:block;color:var(--muted);font-size:12px;text-decoration:none;padding:5px 0;line-height:1.4}.toc a:hover{color:var(--accent)}
+.article-content{font-family:var(--serif);font-size:18px;line-height:1.85;color:#293640}
+.article-content section{margin:0 0 42px;scroll-margin-top:20px}.article-content h2{font-size:29px;color:var(--ink);margin-bottom:15px}
+.article-content p{white-space:pre-line;margin:0 0 17px}
+.article-content .closing{font-size:22px;line-height:1.55;color:var(--accent2);border-left:3px solid var(--accent);padding:10px 0 10px 22px;margin:35px 0}
+.pager{display:flex;justify-content:space-between;gap:14px;border-top:1px solid var(--line);padding-top:22px;margin-top:45px;font-family:var(--sans)}
+.pager a{font-size:13px;text-decoration:none;color:var(--accent2);font-weight:bold}
+.planned-panel{background:var(--card);border:1px solid var(--line);padding:25px;border-radius:14px;margin:28px 0}
+.planned-panel li{margin:10px 0;color:#4e5b65}
+@media(max-width:760px){.grid{grid-template-columns:1fr}.article-layout{grid-template-columns:1fr;gap:20px}.toc{position:static;columns:2}.toc strong{column-span:all}.hero{padding-top:54px}.article-hero{padding-top:46px}.cover{height:165px}}
+@media print{header,.toc,.pager,footer{display:none}.article-layout{display:block}.article-content{max-width:none}.article-hero{padding-top:20px}}
+
+.soon{border-style:dashed}.soon:hover{transform:none;box-shadow:none}.soon .cover{filter:saturate(.25)}
+</style>
+</head>
+<body>
+<header><div class="wrap nav"><a class="brand" href="index.html">STORIES</a></div></header>
+<main>
+<section class="hero wrap">
+  <h1>Stories</h1>
+  <p class="lede">Writing about people, life and why we do what we do</p>
+</section>
+<section class="wrap">
+  <div class="grid">
+    <a class="card" href="power-of-insecurity/index.html">
+      <div class="cover art-paradox"><div class="orb"></div><div class="cover-label">01</div></div>
+      <div class="card-body">
+        <div class="number">Eight-part series</div>
+        <h2>The Power of Insecurity</h2>
+        <p>A closer look at the invisible force behind our decisions, ambitions, relationships, businesses, and progress.</p>
+        <span class="read">Explore the series →</span>
+      </div>
+    </a>
+    <!-- Second collection: change this div to <a class="card" href="..."> and remove "soon" -->
+    <div class="card soon">
+      <div class="cover art-growth"><div class="orb"></div><div class="cover-label">02</div></div>
+      <div class="card-body">
+        <div class="number">Next collection</div>
+        <h2>Coming soon</h2>
+        <p>A new set of articles is on the way.</p>
+      </div>
+    </div>
+  </div>
+</section>
+</main>
+<footer><div class="wrap">Stories · stories.spbasic.com</div></footer>
+</body>
+</html>
